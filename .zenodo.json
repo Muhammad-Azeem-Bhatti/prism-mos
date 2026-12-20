@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "title": "PRISM-MOS: code for patient-wise multi-objective selection of hybrid deep-radiomic features for brain tumor MRI classification",
+  "version": "1.0.0",
+  "publication_date": "2026-12-21",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    {"name": "Bhatti, Muhammad Azeem", "affiliation": "Creative Technology Department, Air University, Islamabad, Pakistan", "orcid": "0009-0001-9744-4235"},
+    {"name": "Zahoora, Umme", "affiliation": "Creative Technology Department, Air University, Islamabad, Pakistan", "orcid": "0009-0007-2649-0975"},
+    {"name": "Kubra, Khadija Tul", "affiliation": "Creative Technology Department, Air University, Islamabad, Pakistan", "orcid": "0009-0009-7504-0051"},
+    {"name": "Pavleska, Tanja", "affiliation": "Laboratory for Open Systems and Networks, Jozef Stefan Institute, Ljubljana, Slovenia", "orcid": "0009-0007-3967-2911"},
+    {"name": "Khan, Asifullah", "affiliation": "Pattern Recognition Laboratory, Pakistan Institute of Engineering and Applied Sciences (PIEAS), Islamabad, Pakistan", "orcid": "0000-0003-2039-5305"}
+  ],
+  "description": "<p>Code for the patient-wise evaluation pipeline, the OHHO-NSGA-II multi-objective feature selector, the linear SVM classifier and the external-validation scoring (BRISC and BraTS) of the PRISM-MOS manuscript, together with the scripts that produce its tables, statistics and figures. Result tables and search caches needed to rebuild them are included; the raw images and the large feature tables are not redistributed. See the README for the data sources and the step-by-step reproduction guide.</p>",
+  "keywords": ["brain tumor classification", "radiomics", "feature selection", "multi-objective optimization", "NSGA-II", "patient-wise validation", "external validation"],
+  "related_identifiers": [
+    {"identifier": "10.6084/m9.figshare.1512427.v5", "relation": "cites", "resource_type": "dataset", "scheme": "doi"}
+  ],
+  "notes": "Funded by the Slovenian Research Agency, grant P2-0037. Add the DOI of the associated article as an 'is supplement to' related identifier once it is available."
+}

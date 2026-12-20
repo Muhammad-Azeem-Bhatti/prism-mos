@@ -1,0 +1,80 @@
+Stage comparison (seed 42, five folds)
+  protocol A | cleaned       | features  2350.0 | macro-F1 0.955 +- 0.010 | MCC 0.939 +- 0.014 | shared-patient fraction 0.9941
+  protocol A | cleaned+F>50  | features  1207.0 | macro-F1 0.957 +- 0.008 | MCC 0.940 +- 0.012 | shared-patient fraction 0.9941
+  protocol B | cleaned       | features  2350.0 | macro-F1 0.919 +- 0.019 | MCC 0.890 +- 0.027 | shared-patient fraction 0.0000
+  protocol B | cleaned+F>50  | features  1207.0 | macro-F1 0.926 +- 0.022 | MCC 0.900 +- 0.029 | shared-patient fraction 0.0000
+  protocol C | cleaned       | features  2349.8 | macro-F1 0.919 +- 0.019 | MCC 0.890 +- 0.027 | shared-patient fraction 0.0000
+  protocol C | cleaned+F>50  | features  1042.2 | macro-F1 0.924 +- 0.021 | MCC 0.899 +- 0.028 | shared-patient fraction 0.0000
+
+Paired differences in held-out macro-F1, C1 to C4
+  C2                 - C1               mean -0.0083 sd 0.0134 wins 2/5 boot95 [-0.0183,+0.0024] p 0.24
+  C3                 - C2               mean -0.0008 sd 0.0127 wins 1/5 boot95 [-0.0080,+0.0107] p 0.90
+  C4                 - C3               mean +0.0036 sd 0.0085 wins 3/5 boot95 [-0.0032,+0.0104] p 0.40
+  C4                 - C1               mean -0.0054 sd 0.0149 wins 2/5 boot95 [-0.0170,+0.0062] p 0.46
+Paired differences involving PRISM-MOS and reference selectors
+  C4_ws_rep          - C4               mean +0.0115 sd 0.0152 wins 4/5 boot95 [-0.0020,+0.0210] p 0.17
+  C4_ws_rep_strict   - C4               mean +0.0058 sd 0.0160 wins 3/5 boot95 [-0.0068,+0.0178] p 0.46
+  C4_ws_rep_strict   - C4_ws_rep        mean -0.0057 sd 0.0220 wins 2/5 boot95 [-0.0216,+0.0125] p 0.60
+  C4_ws_rep_strict   - baseline_l1_svm  mean -0.0047 sd 0.0076 wins 1/5 boot95 [-0.0107,+0.0019] p 0.24
+  C4_ws_rep_strict   - baseline_topk_F  mean +0.0061 sd 0.0222 wins 2/5 boot95 [-0.0101,+0.0230] p 0.57
+  C4_ws_rep_strict   - baseline_rfe     mean +0.0168 sd 0.0161 wins 4/5 boot95 [+0.0045,+0.0294] p 0.08
+
+Reference selectors (25 features, C = 1.0)
+  baseline_l1_svm  accuracy 0.921 +- 0.024 | macro-F1 0.911 +- 0.027 | MCC 0.878 +- 0.038
+  baseline_random  accuracy 0.905 +- 0.024 | macro-F1 0.894 +- 0.026 | MCC 0.853 +- 0.037
+  baseline_rfe     accuracy 0.901 +- 0.035 | macro-F1 0.889 +- 0.037 | MCC 0.848 +- 0.054
+  baseline_topk_F  accuracy 0.911 +- 0.037 | macro-F1 0.900 +- 0.041 | MCC 0.862 +- 0.058
+
+PRISM-MOS held-out (internal) metrics, mean +- SD over folds
+  accuracy      0.916 +- 0.028
+  balanced_acc  0.910 +- 0.031
+  macro_f1      0.906 +- 0.031
+  mcc           0.871 +- 0.043
+  auc           0.979 +- 0.010
+  recall_men    0.871 +- 0.053
+  recall_gli    0.933 +- 0.022
+  recall_pit    0.926 +- 0.051
+Pooled confusion matrix (rows: meningioma, glioma, pituitary)
+  [617, 39, 52]
+  [76, 1330, 20]
+  [58, 11, 861]
+  meningioma  pooled recall 0.871 precision 0.822 F1 0.846
+  glioma      pooled recall 0.933 precision 0.964 F1 0.948
+  pituitary   pooled recall 0.926 precision 0.923 F1 0.924
+
+BRISC external, PRISM-MOS
+  accuracy      0.871 +- 0.010
+  balanced_acc  0.857 +- 0.011
+  macro_f1      0.866 +- 0.010
+  mcc           0.805 +- 0.015
+  auc           0.948 +- 0.004
+  recall_men    0.751 +- 0.016
+  recall_gli    0.851 +- 0.029
+  recall_pit    0.970 +- 0.010
+  internal-to-external drop in macro-F1 0.040
+  paired t-test p 0.019 | Wilcoxon p 0.062
+  macro-F1 by plane: ax 0.778 +- 0.041 (n=458); co 0.872 +- 0.011 (n=875); sa 0.890 +- 0.010 (n=1240)
+BraTS stress test, PRISM-MOS
+  recall_gli    0.899 +- 0.070
+  recall_men    0.728 +- 0.073
+  bal_acc_2cls  0.813 +- 0.048
+  macro_f1_2cls 0.818 +- 0.056
+
+Selected features per fold and origin
+origin  deep  radiomic
+fold                  
+1         19         7
+2         12         9
+3         18         6
+4         14         7
+5         14         7
+Distinct features 85; by number of folds: {1: 69, 2: 10, 3: 3, 5: 3}
+                            folds  mean_weight    origin
+feature                                                 
+original_firstorder_Median      5        0.776  radiomic
+resnet_1345                     5        0.735      deep
+original_firstorder_Energy      5        0.570  radiomic
+resnet_1083                     3        0.538      deep
+resnet_101                      3        0.343      deep
+resnet_1310                     3        0.230      deep
+

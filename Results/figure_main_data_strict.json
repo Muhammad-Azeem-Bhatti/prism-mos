@@ -1,0 +1,27 @@
+{
+ "config": "C4_ws_rep_strict",
+ "top_features_fold1": [
+  [
+   "resnet_1345",
+   0.6654529628940485
+  ],
+  [
+   "log-sigma-5-0-mm-3D_firstorder_Mean",
+   0.5852656075168717
+  ],
+  [
+   "original_firstorder_Skewness",
+   0.5656934312276438
+  ],
+  [
+   "original_firstorder_Median",
+   0.4932401835236672
+  ],
+  [
+   "original_firstorder_Energy",
+   0.4906176551545591
+  ]
+ ],
+ "deep_selected": 77,
+ "radiomic_selected": 36
+}

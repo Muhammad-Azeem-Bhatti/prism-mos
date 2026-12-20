@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PRISM-MOS: code for patient-wise multi-objective selection of hybrid deep-radiomic features for brain tumor MRI classification"
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+type: software
+authors:
+  - family-names: Bhatti
+    given-names: Muhammad Azeem
+    orcid: "https://orcid.org/0009-0001-9744-4235"
+    affiliation: "Creative Technology Department, Air University, Islamabad, Pakistan"
+  - family-names: Zahoora
+    given-names: Umme
+    orcid: "https://orcid.org/0009-0007-2649-0975"
+    affiliation: "Creative Technology Department, Air University, Islamabad, Pakistan"
+  - family-names: Kubra
+    given-names: Khadija Tul
+    orcid: "https://orcid.org/0009-0009-7504-0051"
+    affiliation: "Creative Technology Department, Air University, Islamabad, Pakistan"
+  - family-names: Pavleska
+    given-names: Tanja
+    orcid: "https://orcid.org/0009-0007-3967-2911"
+    affiliation: "Laboratory for Open Systems and Networks, Jozef Stefan Institute, Ljubljana, Slovenia"
+  - family-names: Khan
+    given-names: Asifullah
+    orcid: "https://orcid.org/0000-0003-2039-5305"
+    affiliation: "Pattern Recognition Laboratory, Pakistan Institute of Engineering and Applied Sciences (PIEAS), Islamabad, Pakistan"
+keywords:
+  - brain tumor classification
+  - radiomics
+  - feature selection
+  - multi-objective optimization
+  - NSGA-II
+  - patient-wise validation
+  - external validation
+abstract: "Code for the patient-wise evaluation pipeline, the OHHO-NSGA-II feature selector, the linear SVM classifier, the external-validation scoring and the scripts that produce the tables and figures of the PRISM-MOS manuscript."

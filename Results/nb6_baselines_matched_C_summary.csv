@@ -1,0 +1,13 @@
+config,tag,macro_f1,sd,mcc
+baseline_l1_svm,C1,0.9109,0.0267,0.8784
+baseline_l1_svm,own,0.9166,0.0256,0.8859
+baseline_l1_svm,same,0.9117,0.0249,0.8794
+baseline_random,C1,0.8938,0.0259,0.8528
+baseline_random,own,0.8951,0.0251,0.8547
+baseline_random,same,0.8896,0.0235,0.8465
+baseline_rfe,C1,0.8894,0.0372,0.8477
+baseline_rfe,own,0.8987,0.0382,0.8608
+baseline_rfe,same,0.8958,0.0392,0.8566
+baseline_topk_F,C1,0.9001,0.0408,0.8624
+baseline_topk_F,own,0.9029,0.0414,0.8665
+baseline_topk_F,same,0.8951,0.0377,0.8562

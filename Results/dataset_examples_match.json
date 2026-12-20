@@ -1,0 +1,20 @@
+{
+ "1": {
+  "file": "1863.mat",
+  "corr": 0.9804,
+  "label": 2,
+  "patient": "MR048944"
+ },
+ "2": {
+  "file": "185.mat",
+  "corr": 0.9852,
+  "label": 1,
+  "patient": "97875"
+ },
+ "3": {
+  "file": "1582.mat",
+  "corr": 0.9844,
+  "label": 3,
+  "patient": "97461"
+ }
+}
