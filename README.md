@@ -148,3 +148,5 @@ Each script writes PNG (600 dpi), PDF and SVG files to `Figures/`.
 ## 8. License and citation
 
 Released under the MIT License (see `LICENSE`). Citation information is in `CITATION.cff`.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25462242 (version 1.0.0). The DOI of all versions is https://doi.org/10.5281/zenodo.25462241.
