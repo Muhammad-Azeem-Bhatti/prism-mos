@@ -8,7 +8,7 @@ The repository contains the patient-wise evaluation pipeline, the OHHO-NSGA-II f
 
 ```
 Scripts/              analysis code, one module or script per task (see Section 5)
-Notebooks/            patient-wise evaluation, leak-free stages, nested search, ablation
+Notebooks/            leak-free stages, nested search, ablation
 original_pipeline/    original feature-extraction and baseline notebooks
 external_data_prep/   BRISC cleaning and near-duplicate audit against Figshare
 Results/              result tables and search caches needed to rebuild tables and figures
@@ -40,11 +40,11 @@ All data locations are defined in `Scripts/config.py` and can be overridden with
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `PRISM_DATA_ROOT` | folder with the Figshare data and the raw feature table | `D:\BrainTumorClassificationByFeatureSubsetSelection` |
+| `PRISM_DATA_ROOT` | folder with the Figshare data and the raw feature table | `<repo>\data\core` |
 | `PRISM_FIGSHARE_DIR` | folder with the Figshare `.mat` files | `<DATA_ROOT>\figshare_dataset_complete` |
 | `PRISM_RAW_FEATURES` | raw 2,420-feature table of Figshare | `<DATA_ROOT>\figshare_brain_tumor_hybrid_features.csv` |
 | `PRISM_BRATS_CSV` | combined BraTS feature table | `<DATA_ROOT>\BRATS COMPARISON\BraTS_Combined_2420.csv` |
-| `PRISM_EXTERNAL_ROOT` | folder with `brisc_raw` and the audited manifest | `D:\FEATURE SUBSET SELECTION UPDATED\External Validation` |
+| `PRISM_EXTERNAL_ROOT` | folder with `brisc_raw` and the audited manifest | `<repo>\data\External Validation` |
 | `PRISM_BRISC_MANIFEST` | audited BRISC manifest | `<EXTERNAL_ROOT>\brisc_manifest_with_overlap_flag.csv` |
 | `PRISM_MANUSCRIPT_DIR` | manuscript folder (only used by `find_original_examples.py`) | `d:\AI PROJECTS\RESEARCHPAPER1\MDPI Format` |
 
@@ -87,6 +87,8 @@ Run in this order. Approximate run times are for the hardware above.
 | 9. Knee and max-F1 tables | `python Scripts/make_selection_tables.py` | `Results/nb7_selection_modes_*.csv` |
 | 10. Weights and stability | `python Scripts/compute_weight_analysis.py` | `Results/nb7_weights_per_fold.csv` |
 | 11. Statistics | `python Scripts/reproduce_statistics.py` | `Results/reproduced_statistics.txt` |
+| 11a. Convergence and hypervolume | `python Scripts/run_convergence_seeds.py convergence 0,1,2,3,4` (about 4.5 h; add `--toy` for a smoke test), then `python Scripts/analyze_convergence.py` | `Results/nb8_cache`, `Results/nb8_convergence_history.csv`, `Results/nb8_reproduction_check.csv` |
+| 11b. Seed robustness | `python Scripts/run_convergence_seeds.py seeds 43,44,45` (about 5.5 h), then `python Scripts/analyze_seeds.py` | `Results/nb8_seed_robustness_folds.csv`, `Results/nb8_seed_robustness.txt` |
 
 External validation:
 
@@ -113,6 +115,7 @@ The extraction scripts accept a `validate` mode that recomputes a few Figshare s
 | Held-out confusion matrix | `make_confusion_figure.py` |
 | Selected features and weights | `make_weights_figure.py` |
 | External-validation protocol | `make_external_protocol_figure.py` |
+| Convergence and hypervolume curves | `make_convergence_figure.py` (after step 11a) |
 
 Each script writes PNG (600 dpi), PDF and SVG files to `Figures/`.
 
@@ -124,8 +127,8 @@ Each script writes PNG (600 dpi), PDF and SVG files to `Figures/`.
 | `figshare_io.py` | reading of the Figshare `.mat` files |
 | `leak_free_pipeline.py` | cleaning, F-score filter and SVM, fitted on training rows only |
 | `grouped_nsga.py` | nested patient-grouped search: OHHO-NSGA-II, warm start, strict protocol |
+| `run_convergence_seeds.py`, `analyze_convergence.py`, `analyze_seeds.py`, `make_convergence_figure.py` | per-generation history of the search, check that it reproduces the stored fronts, search-seed robustness, convergence figure |
 | `baselines.py` | L1-SVM, top-k F-score, RFE and random-subset selectors |
-| `evaluate_patient_wise.py` | slice-wise versus patient-wise evaluation |
 | `radiomics_extract.py`, `deep_extract.py` | PyRadiomics and ResNet-50 extraction for BRISC |
 | `score_brisc_external.py`, `score_brats_external.py` | frozen per-fold models applied to the external collections |
 
@@ -134,7 +137,7 @@ Each script writes PNG (600 dpi), PDF and SVG files to `Figures/`.
 - Every run uses seed 42 and five outer folds (`StratifiedGroupKFold`). The strict protocol fits the filters and the warm start on a separate 25% of the training patients and scores the search on the other 75%.
 - Search time per fold on the hardware above: C1 5.8 min, C2 6.3 min, C3 6.9 min, C4 12.3 min, PRISM-MOS non-strict 25.1 min, PRISM-MOS 21.8 min.
 - `Results/nb5_ablation_overall_metrics.csv` contains summary columns that were edited by hand after the scripts ran. The numbers in the manuscript tables that come from it can be recomputed with `make_selection_tables.py` and `reproduce_statistics.py`.
-- The generational-convergence curves, the hypervolume curve and the multi-seed robustness analysis were not repeated for the patient-wise protocol.
+- The convergence and hypervolume curves (seed 42, all five folds, C1 to C4 and PRISM-MOS) and the robustness of PRISM-MOS to the search seed (seeds 42 to 45) were run for the patient-wise protocol; the history runs reproduce the stored final fronts exactly (`Results/nb8_reproduction_check.csv`).
 - The raw Figshare, BRISC and BraTS data and the large feature tables are not redistributed. The BraTS data are subject to the data-use terms of the challenge.
 
 ## 7. Checks performed on this release
@@ -146,6 +149,13 @@ Each script writes PNG (600 dpi), PDF and SVG files to `Figures/`.
 - `make_selection_tables.py` and `compute_weight_analysis.py` regenerate their result tables identically; the figure scripts run without errors.
 
 ## 8. License and citation
+
+### Changes in version 1.0.1
+
+- Default data locations are now relative to the repository (`data/core`, `data/External Validation`); each can still be set with the `PRISM_*` variables.
+- Notebook 1 and `evaluate_patient_wise.py`, which re-scored the old slice-wise-selected features, were removed; the leak-free notebooks 2, 3 and 5 supersede them. The optional mRMR comparison cell in notebook 2 skips itself when the old file is absent.
+- Added the convergence, hypervolume and seed-robustness scripts and results (`Scripts/run_convergence_seeds.py` and the three analysis scripts, `Results/nb8_*`).
+- `run_outer_fold` takes an optional per-generation callback and a cache suffix; the default behaviour is unchanged.
 
 Released under the MIT License (see `LICENSE`). Citation information is in `CITATION.cff`.
 

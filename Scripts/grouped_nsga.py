@@ -275,11 +275,14 @@ def run_outer_fold(
     n_jobs=-1,
     verbose=False,
     config=None,
+    callback=None,
+    cache_suffix="",
 ):
     cfg = CONFIGS[config] if config else CONFIGS["C4_as_run"]
     tag = f"_{config}" if config else ""
     path = os.path.join(
-        cache_dir, f"outer_seed{seed}_fold{fold}_pop{pop_size}_gen{n_gen}_k{inner_k}{tag}.pkl"
+        cache_dir,
+        f"outer_seed{seed}_fold{fold}_pop{pop_size}_gen{n_gen}_k{inner_k}{tag}{cache_suffix}.pkl",
     )
     if os.path.exists(path):
         with open(path, "rb") as f:
@@ -337,7 +340,14 @@ def run_outer_fold(
         mutation=SafeBitflip(prob=1.0 / len(filt)),
         eliminate_duplicates=True,
     )
-    res = minimize(problem, algo, get_termination("n_gen", n_gen), seed=seed, verbose=verbose)
+    res = minimize(
+        problem,
+        algo,
+        get_termination("n_gen", n_gen),
+        seed=seed,
+        verbose=verbose,
+        callback=callback,
+    )
     if res.X is None:
         pop = res.algorithm.pop
         cv = pop.get("CV").ravel()
@@ -375,6 +385,8 @@ def run_outer_fold(
         n_gen=n_gen,
         pop_size=pop_size,
     )
+    if callback is not None and hasattr(callback, "history"):
+        out["history"] = callback.history
     os.makedirs(cache_dir, exist_ok=True)
     with open(path, "wb") as f:
         pickle.dump(out, f)

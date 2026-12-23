@@ -1,0 +1,31 @@
+Per seed (mean +- SD over the 5 outer folds)
+  seed 42: macro-F1 0.9062 +- 0.0306 | MCC 0.8707 +- 0.0431 | acc 0.9165 | features 22.6 | inner 0.9345
+  seed 43: macro-F1 0.9153 +- 0.0335 | MCC 0.8841 +- 0.0462 | acc 0.9250 | features 23.4 | inner 0.9370
+  seed 44: macro-F1 0.9043 +- 0.0191 | MCC 0.8674 +- 0.0275 | acc 0.9135 | features 24.4 | inner 0.9330
+  seed 45: macro-F1 0.9089 +- 0.0187 | MCC 0.8740 +- 0.0251 | acc 0.9178 | features 20.4 | inner 0.9371
+
+Macro-F1 per fold and seed
+seed      42      43      44      45
+fold                                
+1     0.8966  0.9162  0.9025  0.9102
+2     0.8721  0.8740  0.8768  0.8840
+3     0.9479  0.9389  0.9266  0.9165
+4     0.9266  0.9559  0.9171  0.9339
+5     0.8878  0.8915  0.8987  0.8997
+
+Mean over folds per seed: 42: 0.9062, 43: 0.9153, 44: 0.9043, 45: 0.9089
+Spread of the seed means: range 0.0110, SD 0.0048
+Mean over all 4 seeds: 0.9087
+Mean fold-to-fold SD within a seed: 0.0255; mean seed-to-seed SD within a fold: 0.0100
+
+Paired comparison with seed 42 (over the 5 folds)
+  seed 43 vs 42: diff +0.0091 (range -0.0090 to +0.0293), paired t p=0.252, Wilcoxon p=0.312
+  seed 44 vs 42: diff -0.0019 (range -0.0213 to +0.0109), paired t p=0.769, Wilcoxon p=1.000
+  seed 45 vs 42: diff +0.0027 (range -0.0315 to +0.0137), paired t p=0.772, Wilcoxon p=0.625
+
+Seed 42 against the mean of seeds 43-45 per fold
+  mean diff -0.0033, paired t p=0.615
+
+Feature stability across seeds (same outer fold): mean Jaccard overlap of the selected subsets, and features chosen in all 4 seeds
+  mean pairwise Jaccard 0.160 (min 0.093, max 0.235); features in all 4 seeds per fold: [4, 3, 3, 3, 2]
+  distinct features over all 20 runs: 214; selected in >=10 of 20 runs: 8; top: ['original_firstorder_Median', 'resnet_1345', 'original_firstorder_Energy', 'resnet_1083', 'resnet_1310'] [np.int64(20), np.int64(20), np.int64(15), np.int64(14), np.int64(13)]

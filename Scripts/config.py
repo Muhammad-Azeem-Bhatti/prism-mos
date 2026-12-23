@@ -4,7 +4,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DATA_ROOT = os.environ.get(
-    "PRISM_DATA_ROOT", r"D:\BrainTumorClassificationByFeatureSubsetSelection"
+    "PRISM_DATA_ROOT", str(PROJECT_ROOT / "data" / "core")
 )
 FIGSHARE_MAT_DIR = os.environ.get(
     "PRISM_FIGSHARE_DIR", os.path.join(DATA_ROOT, "figshare_dataset_complete")
@@ -19,7 +19,7 @@ BRATS_FEATURES_CSV = os.environ.get(
 )
 EXTERNAL_ROOT = os.environ.get(
     "PRISM_EXTERNAL_ROOT",
-    r"D:\FEATURE SUBSET SELECTION UPDATED\External Validation",
+    str(PROJECT_ROOT / "data" / "External Validation"),
 )
 BRISC_MANIFEST = os.environ.get(
     "PRISM_BRISC_MANIFEST",

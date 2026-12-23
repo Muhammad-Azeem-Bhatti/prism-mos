@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "PRISM-MOS: code for patient-wise multi-objective selection of hybrid deep-radiomic features for brain tumor MRI classification"
-version: 1.0.0
-date-released: 2026-12-21
+version: 1.0.1
+date-released: 2026-12-23
 license: MIT
-doi: 10.5281/zenodo.25462242
+doi: 10.5281/zenodo.25462241
 repository-code: "https://github.com/Muhammad-Azeem-Bhatti/prism-mos"
 type: software
 authors:
